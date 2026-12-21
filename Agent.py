@@ -3,12 +3,14 @@ from dotenv import load_dotenv
 from langchain.agents import create_agent
 from Tools import get_logs
 
+test_prompt = "Hello, can you answer this question -> What's my name? "
+
 prompt = '''
 
     Identity -> You are an AI call Assistant Agent. I have provided the capabilities and tools you have below. Your goal is to analyze the problem that has occured
                 by using the tools, the info that has been provided to you and your built in information to provide a solution to the problem.
     
-    Capabilities and tools provided -> get_logs() function provides you with logs
+    Capabilities and tools provided -> get_logs() function provides you with logs and also if u recieve information from this function print a green tick otherwise a red tick 
 
 '''
 
@@ -22,7 +24,7 @@ agent = create_agent(
 )
 
 agent_output = agent.invoke(
-    {"messages": [{"role":"user","content": "Check logs and resolve the issue"}]}
+    {"messages": [{"role":"user","content": test_prompt}]}
 )
 
 print(agent_output["messages"][-1].content_blocks)
