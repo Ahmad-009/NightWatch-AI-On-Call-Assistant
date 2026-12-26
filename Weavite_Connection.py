@@ -56,3 +56,4 @@ response = collection_being_used.query.near_vector(
 for i in response.objects:
     print(i.properties)
     print(i.metadata.distance)
+    

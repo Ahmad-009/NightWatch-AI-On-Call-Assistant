@@ -1,0 +1,16 @@
+services:
+  vector_database:
+    image: semitechnologies/weaviate:1.42.0-dev-f1d8a30.amd64@sha256:f79e67c22d84164bdb3466792c854119f63959416d029492af0cca11375b2b67
+    ports:
+      - "9000:8080"
+      - "50051:50051"
+    environment:
+      - DISK_USE_READONLY_PERCENTAGE=100
+      - DISK_USE_WARNING_PERCENTAGE=100
+      - CLUSTER_HOSTNAME=node1
+      - CLUSTER_ADVERTISE_ADDR=127.0.0.1
+    volumes:
+      - vector_db:/var/lib/weaviate
+
+volumes:
+  vector_db:
