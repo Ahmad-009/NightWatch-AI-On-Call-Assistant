@@ -1,7 +1,8 @@
-from Embedding_model import vectorization
+from Embedding_model import vectorization_simple
 from Prompts import test_prompt,prompt
 from Chunking import chunking
+# from Weavite_Connection import new_object
 
-chunks = chunking(prompt)
-vectors_array = vectorization(chunks)
-print(vectors_array)
+prompt_vector_array = vectorization_simple(test_prompt)
+
+

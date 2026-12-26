@@ -8,3 +8,8 @@ prompt = '''
     Capabilities and tools provided -> get_logs() function provides you with logs and also if u recieve information from this function print a green tick otherwise a red tick 
 
 '''
+
+info = '''
+        My name is Ahmad. I am from Pakistan and I am a cs gradute from and I luv to sprint and run. I am 24 years old
+
+       '''
