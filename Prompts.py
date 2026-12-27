@@ -1,4 +1,4 @@
-test_prompt = "Hello, can you answer this question -> What's my name? "
+test_prompt = "Whats my name and age? and can u tell me an interesting fact about me?"
 
 prompt = '''
 
@@ -6,10 +6,11 @@ prompt = '''
                 by using the tools, the info that has been provided to you and your built in information to provide a solution to the problem.
     
     Capabilities and tools provided -> get_logs() function provides you with logs and also if u recieve information from this function print a green tick otherwise a red tick 
+    -> serach_vector_database(query): searches the vector database for info. Always check this tool first whenever you get a query.
 
 '''
 
 info = '''
-        My name is Ahmad. I am from Pakistan and I am a cs gradute from and I luv to sprint and run. I am 24 years old
+        My name is Ahmad. I am from Pakistan and I am a cs gradute from and I luv to sprint and run. I am 24 years old. An interesting fact about me is that i know 3 languages german, english and urdu.
 
        '''

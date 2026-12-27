@@ -3,7 +3,7 @@ from weaviate.classes.config import Property, DataType
 # from Embedding_model import vector
 from weaviate.classes.query import MetadataQuery
 from Main import prompt_vector_array
-from Embedding_model import vectored_array
+from Embedding_model import vectored_array,chunks
 
 client = weaviate.connect_to_local(
     port = 9000
@@ -35,17 +35,24 @@ client = weaviate.connect_to_local(
 # print(client.collections.list_all())
 
 
+
+
 #Vector Search NearText
 
 collection_being_used = client.collections.use("Chat")
 
-for i in vectored_array:
+
+# collection_being_used.config.add_property(
+#     Property(name="Text", data_type=DataType.TEXT)
+# )
+for i in range(0,len(vectored_array) - 1):
     uuid = collection_being_used.data.insert(
         properties = {
             "Name": "Ahmad",
             "Age": 25,
+            "Text":chunks[i]
         },
-        vector = i
+        vector = vectored_array[i]
     )
 
 response = collection_being_used.query.near_vector(
@@ -53,7 +60,11 @@ response = collection_being_used.query.near_vector(
     limit=2,
     return_metadata=MetadataQuery(distance=True)
 )
-for i in response.objects:
-    print(i.properties)
-    print(i.metadata.distance)
-    
+# for i in response.objects:
+#     print(i.properties)
+#     print(i.metadata.distance)
+
+# for item in collection_being_used.iterator():
+#     print(item.uuid, item.properties)
+
+client.close()

@@ -14,3 +14,5 @@ def vectorization(chunks:list):
     for i in chunks:
         vectored_array.append(model.encode(i))
     return vectored_array
+
+vectorization(chunks)

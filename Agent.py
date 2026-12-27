@@ -2,25 +2,27 @@ import os
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from Tools import get_logs
-
-test_prompt = "Hello, can you answer this question -> What's my name? "
-
-prompt = '''
-
-    Identity -> You are an AI call Assistant Agent. I have provided the capabilities and tools you have below. Your goal is to analyze the problem that has occured
-                by using the tools, the info that has been provided to you and your built in information to provide a solution to the problem.
-    
-    Capabilities and tools provided -> get_logs() function provides you with logs and also if u recieve information from this function print a green tick otherwise a red tick 
-
-'''
+from langchain_core.tools import tool
+from Weavite_Connection import response
+from Prompts import test_prompt
 
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY",default=None)
 
+@tool
+def search_vector_database(query:str) -> str:
+    '''
+    Search the vector database for relevant chunks
+    '''
+    if not response.objects:
+        return "No matching records found."
+    return "\n".join(str(obj.properties) for obj in response.objects)
+
+
 agent = create_agent(
     model = "google_genai:gemini-3.5-flash-lite",
-    system_prompt = prompt,
-    tools = [get_logs]
+    # system_prompt = prompt,
+    tools = [get_logs,search_vector_database]
 )
 
 agent_output = agent.invoke(
