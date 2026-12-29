@@ -19,6 +19,7 @@ info = '''
 app_agent_prompt = '''
 
 You are app side agent in an on call ai system. Your job is to analyze the connected codebase. Like get the list of apis it has and the input and output they have. How is the software or app
-structured. What is each file doing.
+structured. What is each file doing. I am also passing down the file names of the project. If you are getting the file names list, response should include the number of files and folders and yes green mark.
+the file paths r included in this prompt.
 
 '''
