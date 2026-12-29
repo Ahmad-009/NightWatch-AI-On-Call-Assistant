@@ -7,7 +7,7 @@ from Weavite_Connection import response
 from Prompts import test_prompt
 
 load_dotenv()
-api_key = os.getenv("GEMINI_API_KEY",default=None)
+# api_key = os.getenv("GEMINI_API_KEY",default=None)
 
 @tool
 def search_vector_database(query:str) -> str:

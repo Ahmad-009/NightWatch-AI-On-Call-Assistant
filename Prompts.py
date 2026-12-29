@@ -13,4 +13,12 @@ prompt = '''
 info = '''
         My name is Ahmad. I am from Pakistan and I am a cs gradute from and I luv to sprint and run. I am 24 years old. An interesting fact about me is that i know 3 languages german, english and urdu.
 
+
        '''
+
+app_agent_prompt = '''
+
+You are app side agent in an on call ai system. Your job is to analyze the connected codebase. Like get the list of apis it has and the input and output they have. How is the software or app
+structured. What is each file doing.
+
+'''
